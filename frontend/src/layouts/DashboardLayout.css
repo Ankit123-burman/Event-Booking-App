@@ -1,0 +1,8 @@
+.dashboard-shell { min-height: 100vh; }
+.dashboard-shell__main { min-height: 100vh; margin-left: var(--sidebar-width); }
+.dashboard-shell__content { width: min(100%, 1600px); margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); }
+
+@media (max-width: 767px) {
+  .dashboard-shell__main { margin-left: 0; }
+  .dashboard-shell__content { padding: 1rem; }
+}

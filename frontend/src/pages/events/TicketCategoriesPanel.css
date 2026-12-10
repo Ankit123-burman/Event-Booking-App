@@ -1,0 +1,8 @@
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.panel-heading h2 { margin: 0; font-size: 1.05rem; }
+.panel-heading p { margin: 0.35rem 0 0; color: var(--color-muted); font-size: 0.85rem; }
+.ticket-category__name { display: flex; align-items: center; gap: 0.6rem; }
+.ticket-category__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-primary); }
+.ticket-category__delete:hover { background: var(--color-error-soft); color: var(--color-error); }
+.row-end { justify-content: flex-end; }
+@media (max-width: 600px) { .panel-heading { flex-direction: column; } }

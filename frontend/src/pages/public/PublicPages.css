@@ -1,0 +1,57 @@
+.public-page { min-height: 100vh; background: #fff; }
+.public-page__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0.6rem clamp(1rem, 5vw, 3rem); border-bottom: 1px solid var(--color-border); }
+.public-brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 750; }
+.public-brand .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+.public-organizer-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--color-muted); font-size: 0.85rem; }
+.public-organizer-link:hover { color: var(--color-primary); }
+.public-availability { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 2rem clamp(1rem, 7vw, 5rem); background: #f8fafc; }
+.public-availability__copy h2 { margin: 0.3rem 0; font-size: 1.2rem; }
+.public-availability__copy p { margin: 0; color: var(--color-muted); }
+.public-availability__stats { display: flex; flex-wrap: wrap; gap: 1rem; }
+.public-availability__stats > div { display: flex; align-items: center; gap: 0.55rem; color: var(--color-muted); }
+.public-availability__stats svg { color: var(--color-primary); }
+.public-availability__stats span { display: grid; font-size: 0.8rem; }
+.public-availability__stats strong { color: var(--color-text); font-size: 0.9rem; }
+.public-ticket-section { display: grid; gap: 1.2rem; padding: 2.5rem clamp(1rem, 7vw, 5rem); }
+.public-ticket-section h2 { margin: 0.2rem 0 0; font-size: 1.4rem; }
+.public-ticket-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.public-ticket-card { display: grid; gap: 0.8rem; padding: 1.1rem; }
+.public-ticket-card h3 { margin: 0; font-size: 0.95rem; }
+.public-ticket-card > strong { font-size: 1.2rem; }
+.public-ticket-card p { margin: 0; color: var(--color-muted); }
+.public-page__footer { padding: 1.5rem; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.8rem; text-align: center; }
+.public-error { display: grid; min-height: 70vh; align-content: center; justify-items: center; gap: 0.5rem; padding: 1rem; }
+.public-registration { background: #f8fafc; }
+.public-registration__layout { display: grid; width: min(100% - 2rem, 980px); grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); align-items: start; gap: 1rem; margin: 2.5rem auto; }
+.public-registration__summary { position: sticky; top: 1rem; display: grid; gap: 0.8rem; padding: 1.3rem; }
+.public-registration__summary h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.035em; }
+.public-registration__summary p { margin: 0; color: var(--color-muted); }
+.public-registration__seats { padding: 0.8rem; border-radius: var(--radius); background: var(--color-primary-soft); color: var(--color-primary-dark); font-weight: 700; }
+.public-card { display: grid; gap: 1.2rem; padding: clamp(1rem, 4vw, 1.6rem); }
+.public-card h1,.public-card h2 { margin: 0; }
+.public-card__heading h2 { font-size: 1.25rem; }
+.public-card__heading p { margin: 0.35rem 0 0; color: var(--color-muted); }
+.public-form-privacy { margin: 0; color: var(--color-muted); font-size: 0.76rem; text-align: center; }
+.confirmation-page { display: grid; min-height: 100vh; place-items: center; padding: 1.25rem; background: #f8fafc; }
+.confirmation-card { display: grid; width: min(100%, 520px); justify-items: center; gap: 0.8rem; padding: clamp(1.4rem, 5vw, 2.5rem); text-align: center; }
+.confirmation-card__icon { display: grid; width: 58px; height: 58px; place-items: center; border-radius: 50%; background: var(--color-success-soft); color: var(--color-success); }
+.confirmation-card h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.04em; }
+.confirmation-card > p { margin: 0; color: var(--color-muted); }
+.confirmation-details { display: grid; width: 100%; gap: 0; margin: 0.5rem 0; padding: 0.4rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius); text-align: left; }
+.confirmation-details div { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
+.confirmation-details div:last-child { border-bottom: 0; }
+.confirmation-details span { color: var(--color-muted); font-size: 0.82rem; }
+.confirmation-details strong { display: flex; align-items: center; gap: 0.35rem; min-width: 0; font-size: 0.84rem; overflow-wrap: anywhere; }
+.confirmation-id { font-family: ui-monospace, monospace; }
+
+@media (max-width: 800px) {
+  .public-availability { align-items: flex-start; flex-direction: column; }
+  .public-ticket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-registration__layout { grid-template-columns: 1fr; }
+  .public-registration__summary { position: static; }
+}
+@media (max-width: 520px) {
+  .public-ticket-grid { grid-template-columns: 1fr; }
+  .public-page__top { min-height: 56px; padding-inline: 1rem; }
+  .confirmation-details div { grid-template-columns: 1fr; gap: 0.3rem; }
+}

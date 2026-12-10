@@ -1,0 +1,383 @@
+{
+  "info": {
+    "name": "Event Management Platform API",
+    "description": "Organizer and public APIs. Login first; Postman stores the access_token cookie for authenticated requests. Replace collection variables with IDs from your database.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "eventId", "value": "00000000-0000-4000-8000-000000000001" },
+    { "key": "categoryId", "value": "00000000-0000-4000-8000-000000000002" },
+    { "key": "bookingId", "value": "00000000-0000-4000-8000-000000000003" },
+    { "key": "fieldId", "value": "00000000-0000-4000-8000-000000000004" },
+    { "key": "sectionId", "value": "00000000-0000-4000-8000-000000000005" },
+    { "key": "slug", "value": "sample-event" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register organizer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example Organizer\",\n  \"email\": \"organizer@example.com\",\n  \"password\": \"ReplaceWithAStrongPassword123\",\n  \"phone\": \"+1 555 123 4567\"\n}"
+            },
+            "url": "{{baseUrl}}/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"organizer@example.com\",\n  \"password\": \"ReplaceWithAStrongPassword123\"\n}"
+            },
+            "url": "{{baseUrl}}/login"
+          }
+        },
+        {
+          "name": "Get profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Existing Event APIs",
+      "item": [
+        {
+          "name": "List organizer events",
+          "request": { "method": "GET", "url": "{{baseUrl}}/events" }
+        },
+        {
+          "name": "Get organizer event",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sample Event\",\n  \"description\": \"A sample event\",\n  \"category\": \"Technology\",\n  \"event_date\": \"2027-01-15\",\n  \"start_time\": \"10:00:00\",\n  \"end_time\": \"16:00:00\",\n  \"registration_start\": \"2026-12-10 09:00:00\",\n  \"registration_end\": \"2027-01-14 23:59:59\",\n  \"event_mode\": \"offline\",\n  \"location\": \"Example Venue\",\n  \"capacity\": 100\n}"
+            },
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Publish event",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/publish"
+          }
+        },
+        {
+          "name": "Close event registration",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{eventId}}/close-registration"
+          }
+        },
+        {
+          "name": "Update event",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Sample Event\",\n  \"event_date\": \"2027-01-15\",\n  \"start_time\": \"10:00:00\",\n  \"end_time\": \"16:00:00\",\n  \"registration_start\": \"2026-12-10 09:00:00\",\n  \"registration_end\": \"2027-01-14 23:59:59\",\n  \"event_mode\": \"offline\",\n  \"location\": \"Example Venue\",\n  \"capacity\": 100\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Delete event",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ticket Categories",
+      "item": [
+        {
+          "name": "Create category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"General Admission\",\n  \"capacity\": 80\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-categories"
+          }
+        },
+        {
+          "name": "List categories and remaining seats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-categories"
+          }
+        },
+        {
+          "name": "Update category",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"General Admission\",\n  \"capacity\": 90\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete category",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-categories/{{categoryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Landing Page Builder",
+      "item": [
+        {
+          "name": "Create landing page",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sample Event\",\n  \"description\": \"Event information\",\n  \"banner_url\": \"https://example.com/banner.jpg\",\n  \"slug\": \"sample-event-page\",\n  \"theme_config\": { \"colors\": { \"primary\": \"#234567\", \"background\": \"#ffffff\" }, \"fontFamily\": \"Arial\" },\n  \"sections\": [\n    { \"type\": \"about\", \"title\": \"About\", \"content\": { \"text\": \"About this event\" } },\n    { \"type\": \"schedule\", \"title\": \"Schedule\", \"content\": { \"items\": [] } },\n    { \"type\": \"speakers\", \"title\": \"Speakers\", \"content\": { \"items\": [] } },\n    { \"type\": \"sponsors\", \"title\": \"Sponsors\", \"content\": { \"items\": [] } },\n    { \"type\": \"venue\", \"title\": \"Venue\", \"content\": { \"text\": \"Example Venue\" } },\n    { \"type\": \"faqs\", \"title\": \"FAQs\", \"content\": { \"items\": [] } },\n    { \"type\": \"contact\", \"title\": \"Contact\", \"content\": { \"email\": \"contact@example.com\" } }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page"
+          }
+        },
+        {
+          "name": "Get landing page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page"
+          }
+        },
+        {
+          "name": "Preview landing page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/preview"
+          }
+        },
+        {
+          "name": "Update landing page",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Sample Event\",\n  \"description\": \"Updated event information\",\n  \"banner_url\": \"https://example.com/new-banner.jpg\",\n  \"slug\": \"sample-event-page\",\n  \"theme_config\": { \"colors\": { \"primary\": \"#123456\" }, \"fontFamily\": \"Arial\" },\n  \"sections\": []\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page"
+          }
+        },
+        {
+          "name": "Add section",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"faqs\",\n  \"title\": \"FAQs\",\n  \"content\": { \"items\": [{ \"question\": \"When?\", \"answer\": \"See schedule\" }] }\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/sections"
+          }
+        },
+        {
+          "name": "Reorder sections",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sectionIds\": [\"{{sectionId}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/sections/reorder"
+          }
+        },
+        {
+          "name": "Remove section",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/sections/{{sectionId}}"
+          }
+        },
+        {
+          "name": "Publish landing page",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"published\": true\n}" },
+            "url": "{{baseUrl}}/events/{{eventId}}/landing-page/publish"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registration Form Builder",
+      "item": [
+        {
+          "name": "Create form",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Event Registration\",\n  \"description\": \"Tell us about yourself\",\n  \"fields\": [\n    { \"name\": \"organization\", \"label\": \"Organization\", \"type\": \"text\", \"required\": true },\n    { \"name\": \"diet\", \"label\": \"Dietary preference\", \"type\": \"dropdown\", \"required\": false, \"options\": [\"standard\", \"vegetarian\"] },\n    { \"name\": \"topics\", \"label\": \"Topics\", \"type\": \"checkbox\", \"required\": false, \"options\": [\"design\", \"engineering\"] }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form"
+          }
+        },
+        {
+          "name": "Get form",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form"
+          }
+        },
+        {
+          "name": "Update form",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Event Registration\",\n  \"description\": \"Updated instructions\",\n  \"fields\": []\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form"
+          }
+        },
+        {
+          "name": "Add field",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"company\",\n  \"label\": \"Company\",\n  \"type\": \"text\",\n  \"required\": false\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form/fields"
+          }
+        },
+        {
+          "name": "Update field",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Company name\",\n  \"required\": true\n}"
+            },
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form/fields/{{fieldId}}"
+          }
+        },
+        {
+          "name": "Remove field",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{eventId}}/registration-form/fields/{{fieldId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Registration",
+      "item": [
+        {
+          "name": "Get published public event",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events/{{slug}}"
+          }
+        },
+        {
+          "name": "Register participant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_category_id\": \"{{categoryId}}\",\n  \"participant\": {\n    \"name\": \"Alex Participant\",\n    \"email\": \"alex@example.com\",\n    \"phone\": \"+1 555 123 4567\"\n  },\n  \"answers\": {\n    \"organization\": \"Example Co\",\n    \"diet\": \"vegetarian\",\n    \"topics\": [\"design\"]\n  }\n}"
+            },
+            "url": "{{baseUrl}}/public/events/{{slug}}/registrations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Participants",
+      "item": [
+        {
+          "name": "List participants",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/participants?page=1&limit=50&search=alex&category_id={{categoryId}}&from=2027-01-01&to=2027-01-31"
+          }
+        },
+        {
+          "name": "Get participant",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/participants/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Export participants CSV",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/participants/export.csv"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboards",
+      "item": [
+        {
+          "name": "Organization dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/organization"
+          }
+        },
+        {
+          "name": "Event dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{eventId}}/dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}

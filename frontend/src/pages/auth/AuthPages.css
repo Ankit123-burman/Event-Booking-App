@@ -1,0 +1,14 @@
+.auth-form { display: grid; gap: 1.5rem; }
+.auth-form__heading h1 { margin: 0.4rem 0 0; font-size: clamp(1.55rem, 5vw, 1.9rem); letter-spacing: -0.04em; }
+.auth-form__heading p { margin: 0.5rem 0 0; color: var(--color-muted); }
+.auth-form__submit { width: 100%; margin-top: 0.2rem; }
+.auth-form__switch { margin: 0; color: var(--color-muted); text-align: center; }
+.auth-form__switch a { color: var(--color-primary); font-weight: 650; }
+.auth-form__switch a:hover { text-decoration: underline; }
+.auth-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.password-field { position: relative; }
+.password-field .form-field__control { padding-right: 2.8rem; }
+.password-field__toggle { position: absolute; right: 0.65rem; bottom: 0.35rem; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); }
+.password-field__toggle:hover { background: #f1f5f9; }
+
+@media (max-width: 520px) { .auth-form__grid { grid-template-columns: 1fr; } }

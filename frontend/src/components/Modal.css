@@ -1,0 +1,44 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(15 23 42 / 42%);
+}
+
+.modal {
+  width: min(100%, 480px);
+  max-height: min(90vh, 800px);
+  overflow: auto;
+  padding: 1.25rem;
+}
+
+.modal--wide { width: min(100%, 720px); }
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.icon-button:hover { border-color: var(--color-border); background: #f8fafc; }

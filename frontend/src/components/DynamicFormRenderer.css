@@ -1,0 +1,6 @@
+.dynamic-form-fields { display: grid; gap: 1rem; }
+.dynamic-form-choice { display: grid; gap: 0.6rem; margin: 0; padding: 0; border: 0; }
+.dynamic-form-choice legend { margin-bottom: 0.15rem; color: #334155; font-size: 0.86rem; font-weight: 600; }
+.dynamic-form-choice legend span { color: var(--color-error); }
+.dynamic-form-choice__option { display: flex; align-items: center; gap: 0.55rem; color: #475569; }
+.dynamic-form-choice__option input { width: 16px; height: 16px; accent-color: var(--color-primary); }

@@ -1,0 +1,27 @@
+.async-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 160px;
+  padding: 1.5rem;
+  color: var(--color-muted);
+}
+
+.async-state--error { color: var(--color-error); }
+.loading-spin { animation: spin 900ms linear infinite; }
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state h2 { margin: 0; font-size: 1.1rem; }
+.empty-state p { margin: 0; color: var(--color-muted); }
+.empty-state__icon { color: var(--color-muted); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-spin { animation: none; } }

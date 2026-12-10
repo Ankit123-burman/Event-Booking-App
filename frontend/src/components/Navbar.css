@@ -1,0 +1,35 @@
+.navbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  height: var(--navbar-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 96%);
+}
+
+.navbar__title { font-weight: 650; }
+.navbar__actions { display: flex; align-items: center; gap: 0.4rem; }
+.navbar__avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-left: 0.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-weight: 700;
+}
+.navbar__menu { display: none; }
+
+@media (max-width: 767px) {
+  .navbar { height: 58px; padding: 0 1rem; }
+  .navbar__menu { display: grid; }
+  .navbar__title { margin-right: auto; }
+  .navbar__icon { display: none; }
+}
